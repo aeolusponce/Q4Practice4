@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Practice 4</title>
+</head>
+<body>
+    <form>
+        <label for="uname">Username</label>
+            <br>
+            <input type="text" id="uname" class="form-control" placeholder="juan_bro" required>
+            <br>
+
+        <label for="pwd">Password</label>
+            <br>
+            <input type="text" id="pwd" class="form-control" placeholder="****" required>
+            <br>
+
+        <input type="button" name="button" id="loginBTN" value="Login" class="btn btn-info rounded-5" onclick="authenticate()">
+
+        <input type="reset" name="reset" id="cancel" value="Cancel" class="btn btn-info rounded-5">
+    </form>
+
+    <script>
+
+        let attempt_counter = 0
+        function authenticate(){
+            let username = document.getElementById("uname").value;
+            let pwd = document.getElementById("pwd").value;
+            let granted = "Welcome " + username + "!";
+            let denied = "Access denied. Account locked after 3 attempts!";
+
+        while (attempt_counter < 3) {
+            if (username === "mrbeast67" && pwd === "12345678") {
+                alert(granted);
+                attempt_counter = 0; // reset attempts after successful login
+                document.getElementById("display").innerHTML = "";
+                window.location.href = "dashboard.html";
+
+                break; // stop loop
+            } 
+        }
+        }
+    </script>
+</body>
+</html>
